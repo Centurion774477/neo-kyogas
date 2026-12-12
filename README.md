@@ -1,22 +1,29 @@
 # Kyogas 
 *(it's actually spelled "kiógas")*
 
-Kyogas (file extension .`kyo`) is a minimalistic markup language with static typing that I made because I didn't have anything better to do. And because JSON is too verbose and I despise YAML using indentation for everything.
+Kyogas (file extension .`kyo`) is a minimalistic markup language with static typing that I made because I didn't have anything better to do, and because JSON is too verbose and I despise YAML using indentation for everything.
 
 
 ## Why should I use it?
-Kyogas was made mainly as a personal project,  but if you're interested in it, here are some advantages:
+Here are some advantages of Kyogas that other markup formats don't offer:
 - No bloaty syntax 
 - Easy and fast to type
 - Intuitive error codes that actually tell you what went wrong
 - Static typing
 - and a lot more to come!
 
-# Syntax
-Comments are only inline and marked with `|`
-As mentioned before, Kyogas has static typing, which means that every key has a set type. 
+Before I explain the syntax, it's important for you to know that Kyogas is currently only implemented in C#. 
+In the future, implementations will be made in other languages.
 
-Types are mostly intuitive, but for clarification purposes, here is a small table:
+# Syntax
+
+## Comments
+
+Comments are only inline — no multi-line comments — and are marked with `|`
+
+As mentioned before, Kyogas has static typing, which means that every key has a set type.
+
+Here is a table comparing a Kyogas type to its C# counterpart:
 
 |  Kyogas  | C#  |
 |----|----|
@@ -30,13 +37,13 @@ Types are mostly intuitive, but for clarification purposes, here is a small tabl
 
 ## Arrays
 
-Arrays must have the `<-` prefix, otherwise the parser will throw an error.
+Arrays are started with `<-`, followed by the name/key, and closed with `->`
 
-Valid: `arr<str> <-things` invalid: `arr<str> things`.
+Valid: `arr<str> <-things` — this represents an array of strings named `things`.
 
-Arrays are closed with `->`
+invalid: `arr<str> things`
 
-***Please note that the closing line MUST be the array terminator ONLY. If there are random characters after or before it, the parser will throw an error.***
+***Note that the closing line MUST be the array terminator ONLY. If there are random characters after or before it, the parser will throw an error.***
 
 ### Valid vs Invalid Arrays
 
@@ -67,8 +74,6 @@ arr<str> <-showcase
 
 ## Dictionaries
 
-Yeah, dicts... we *DO* have those now!
-
 Dictionaries are technically in the form of Objects, but they should work for all your dictionary needs.
 
 Example object for a sword: 
@@ -87,9 +92,9 @@ You can assign the equivalent to `null` to a key with the `empty` keyword:
 `str name: empty` = `string name = null;`
 
 # Example snippet
-A player save file for an RPG
 
 ```
+| A player save file for an RPG
 str name: player
 byte lvl: 5
 uint gold: 358
