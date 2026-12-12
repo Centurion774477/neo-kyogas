@@ -106,3 +106,7 @@ byte attack: 45
 ```
 
 Kyogas compiles into C# variables. We are still working on functionality to turn C# objects into Kyogas, however.
+
+# Resources
+
+Also see the [Kyogas website](https://pixelqualitysoftware.github.io/kyogas_website/index.html) and the [error index](https://pixelqualitysoftware.github.io/kyogas_website/errors.html)
